@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Academy - Reception</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-section">
+                <img src="preium_academy.jpg" alt="Premium Academy Logo" class="logo">
+                <h1>PREMIUM ACADEMY Reception</h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Statistics -->
+        <div class="stats-section">
+            <div class="stat-card green">
+                <div class="stat-icon">✓</div>
+                <div class="stat-number" id="paidCount">0</div>
+                <div class="stat-label">To'langan</div>
+            </div>
+            <div class="stat-card yellow">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-number" id="pendingCount">0</div>
+                <div class="stat-label">7 kun ichida</div>
+            </div>
+            <div class="stat-card red">
+                <!-- <div class="stat-icon">✗</div> -->
+                <i class="stat-icon">✗</i>
+
+                <div class="stat-number" id="unpaidCount">0</div>
+                <div class="stat-label">To'lanmagan</div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="searchInput" placeholder="O'quvchini qidirish (ism yoki familya)...">
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-navigation">
+            <button class="tab-btn active" data-tab="add">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <line x1="19" y1="8" x2="19" y2="14"></line>
+                    <line x1="22" y1="11" x2="16" y2="11"></line>
+                </svg>
+                Yangi o'quvchi
+            </button>
+            <button class="tab-btn" data-tab="languages">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m5 8 6 6"></path>
+                    <path d="m4 14 6-6 2-3"></path>
+                    <path d="M2 5h12"></path>
+                    <path d="M7 2h1"></path>
+                    <path d="m22 22-5-10-5 10"></path>
+                    <path d="M14 18h6"></path>
+                </svg>
+                Tillar <span id="langCount">(0)</span>
+            </button>
+            <button class="tab-btn" data-tab="courses">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                Kurslar <span id="courseCount">(0)</span>
+            </button>
+            <button class="tab-btn" data-tab="subjects">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                Fanlar <span id="subjectCount">(0)</span>
+            </button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content active" id="addTab">
+            <div class="form-section">
+                <h2>Yangi o'quvchi qo'shish</h2>
+                <form id="studentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ism *</label>
+                            <input type="text" id="firstName" required placeholder="Masalan: Akbar">
+                        </div>
+                        <div class="form-group">
+                            <label>Familya *</label>
+                            <input type="text" id="lastName" required placeholder="Masalan: Aliyev">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Yosh *</label>
+                            <input type="number" id="age" required min="5" max="100" placeholder="16">
+                        </div>
+                        <div class="form-group">
+                            <label>Maktab *</label>
+                            <input type="text" id="school" required placeholder="25-maktab">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kategoriya *</label>
+                            <select id="category" required>
+                                <option value="">Tanlang...</option>
+                                <option value="til">Til</option>
+                                <option value="kurs">Kurs</option>
+                                <option value="fan">Fan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Yo'nalish *</label>
+                            <select id="course" required disabled>
+                                <option value="">Avval kategoriyani tanlang</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ro'yxatdan o'tgan sana *</label>
+                        <input type="date" id="registrationDate" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        O'quvchi qo'shish
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="tab-content" id="languagesTab">
+            <div class="students-section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m5 8 6 6"></path>
+                        <path d="m4 14 6-6 2-3"></path>
+                        <path d="M2 5h12"></path>
+                        <path d="M7 2h1"></path>
+                        <path d="m22 22-5-10-5 10"></path>
+                        <path d="M14 18h6"></path>
+                    </svg>
+                    Tillar bo'yicha o'quvchilar
+                </h2>
+                <div id="languagesList" class="students-grid"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="coursesTab">
+            <div class="students-section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                    Kurslar bo'yicha o'quvchilar
+                </h2>
+                <div id="coursesList" class="students-grid"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="subjectsTab">
+            <div class="students-section">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Fanlar bo'yicha o'quvchilar
+                </h2>
+                <div id="subjectsList" class="students-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>To'lov belgilash</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="studentNameModal"></p>
+                <div class="payment-options">
+                    <button class="btn-payment paid" data-status="paid">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        To'langan
+                    </button>
+                    <button class="btn-payment unpaid" data-status="unpaid">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        To'lanmagan
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>To'lov sanasi</label>
+                    <input type="date" id="paymentDateInput">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
